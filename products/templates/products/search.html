@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Search products</title>
+</head>
+<body>
+    <h1>Search products</h1>
+    <form action="{% url 'products:search' %}" method="get">
+        <label for="search">Enter a product or ingredient name</label>
+        <input type="search" name="search" id="search" value="{{ query }}">
+        <button type="submit">Search</button>
+    </form>
+    <p><a href="{% url 'products:list' %}">Back to all products</a></p>
+
+    {% if searched %}
+        <h2>Search results for “{{ query }}”</h2>
+        {% if products %}
+            <ul>
+                {% for product in products %}
+                    <li>{{ product.prd_name }} — {{ product.price }} Da</li>
+                {% endfor %}
+            </ul>
+        {% else %}
+            <p>Level 1 search: no product was found by name.</p>
+            {% if ingredient_products %}
+                <h3>Level 2 results (products containing this ingredient)</h3>
+                <ul>
+                    {% for product in ingredient_products %}
+                        <li>{{ product.prd_name }} — {{ product.price }} Da</li>
+                    {% endfor %}
+                </ul>
+            {% else %}
+                <p>No products contain an ingredient matching “{{ query }}”.</p>
+            {% endif %}
+        {% endif %}
+    {% endif %}
+</body>
+</html>

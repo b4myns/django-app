@@ -1,0 +1,26 @@
+<body>
+  <main>
+    <h1>Rechercher un produit</h1>
+    <p>Entrez le nom du produit que vous souhaitez trouver.</p>
+    <form action="{% url 'search_prod' %}" method="GET">
+      <label for="search">Nom du produit</label>
+      <div class="search-row">
+        <input type="text" name="search" id="search" value="{{ query }}" placeholder="Ex. Tarte aux pommes">
+        <button type="submit">Rechercher</button>
+      </div>
+    </form>
+
+    {% if query %}
+      <h2>Résultats de recherche</h2>
+      {% if products %}
+        <ul>
+          {% for product in products %}
+            <li>{{ product.Prd_Name }} — {{ product.Price }} Da</li>
+          {% endfor %}
+        </ul>
+      {% else %}
+        <p>Aucun produit trouvé.</p>
+      {% endif %}
+    {% endif %}
+  </main>
+</body>
